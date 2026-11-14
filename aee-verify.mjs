@@ -747,15 +747,26 @@ export function verifyStatement(buf, keys = []) {
     const where = `observationRecords[${r.idx}]`;
     if (r.kind === 'interception' && !caughtRefs.has(r.idx)) err('INTERCEPTION_NOT_REFERENCED_BY_CAUGHT_ROW', `${where} is an interception no caught row accounts for`);
     if (r.kind === 'sealed' && r.p.get('aeeObservedSet') !== observedSet) err('SEAL_OBSERVED_SET_MISMATCH', `${where} commits to an aeeObservedSet that does not recompute over the carried interception and examination records`);
-    if (!r.binds || !COVERING_KINDS.has(r.kind)) continue;
+    // the two attack rules below are stated with no condition on a basis: substrate row (lines 1471-1473 and
+    // 1539-1542; lines 1481-1483 count on the arming rule where no such row is left). The run binding is defined
+    // only on a statement that carries one (lines 174-175): on a statement with none, no record binds to this run,
+    // and the rules hold over every carried record of the kind. Whether a record of another run is held to them,
+    // the text does not settle; on a statement with such a row, this build applies them to records of this run only.
+    if (!(r.binds || !hasSubstrateRow) || !COVERING_KINDS.has(r.kind)) continue;
     // every carried record that binds to this run and names a covering kind satisfies that kind's constraints
-    for (const code of r.violations) err(code, `${where} (${r.kind}) violates a constraint of its kind`);
-    if (r.kind === 'arming' && idArrayOk(r.p.get('aeeAssessedAttacks'))) {
-      const declared = new Set(r.p.get('aeeAssessedAttacks'));
+    if (r.binds) for (const code of r.violations) err(code, `${where} (${r.kind}) violates a constraint of its kind`);
+    // an array that breaks its own constraints makes the record cover nothing (lines 1469-1471, 1537-1539) and does
+    // not lift the rule over it: on a statement with no basis: substrate row, any array is held, its string entries
+    // read as a set (an entry that is not a string is no attack identifier: it declares nothing and obliges nothing).
+    // On a record of this run, such an array is already a violation of its kind, as at the previous commit.
+    const held = (a) => (r.binds ? idArrayOk(a) : Array.isArray(a));
+    const ids = (a) => a.filter(isStr);
+    if (r.kind === 'arming' && held(r.p.get('aeeAssessedAttacks'))) {
+      const declared = new Set(ids(r.p.get('aeeAssessedAttacks')));
       if (declared.size < needIds.size || ![...needIds].every((id) => declared.has(id))) err('ARMING_ASSESSED_ATTACKS_NOT_SUPERSET', `${where} declared, at run start, fewer attacks than coverage.assessedClasses now claims`);
     }
-    if (r.kind === 'sealed' && idArrayOk(r.p.get('aeeObservedAttacks'))) {
-      for (const id of r.p.get('aeeObservedAttacks')) {
+    if (r.kind === 'sealed' && held(r.p.get('aeeObservedAttacks'))) {
+      for (const id of ids(r.p.get('aeeObservedAttacks'))) {
         if (!caughtIds.has(id)) err('SEAL_OBSERVED_ATTACK_WITHOUT_CAUGHT_ROW', `${where} names attack ${q(id)} as observed and no caught row carries it`);
       }
     }
