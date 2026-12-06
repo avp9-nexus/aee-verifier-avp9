@@ -1,0 +1,61 @@
+✓ I1 importing the wrapper leaves the exit status alone
+✓ L1 an empty text has no last line
+✓ L2 only blank lines: none
+✓ L3 the last of two lines, its newline after it
+✓ L4 trailing blank lines stay after it
+✓ L5 a CRLF stays in the terminator
+✓ L6 no final newline
+✓ L7 before + line + after rebuilds every text
+✓ R1 accept becomes valid, nothing else moves
+✓ R2 reject becomes invalid, primaryCode kept
+✓ R3 member order is kept
+✓ R4 a nested verdict is not touched
+✓ R5a a verdict that is not a string (1) passes untouched
+✓ R5b a verdict that is not a string (true) passes untouched
+✓ R5c a verdict that is not a string (null) passes untouched
+✓ R5d a verdict that is not a string ({}) passes untouched
+✓ R5e a verdict that is not a string (["accept"]) passes untouched
+✓ R6a another value ("valid") passes untouched
+✓ R6b another value ("invalid") passes untouched
+✓ R6c another value ("ACCEPT") passes untouched
+✓ R6d another value ("accept ") passes untouched
+✓ R6e another value ("") passes untouched
+✓ R7a a prototype name ("constructor") is not a word of the table
+✓ R7b a prototype name ("toString") is not a word of the table
+✓ R7c a prototype name ("__proto__") is not a word of the table
+✓ R7d a prototype name ("hasOwnProperty") is not a word of the table
+✓ R8a no verdict member: untouched
+✓ R8b a verdict under __proto__ is not an own member
+✓ R9a not a JSON object (accept) passes untouched
+✓ R9b not a JSON object ({"verdict":"accept") passes untouched
+✓ R9c not a JSON object ("accept") passes untouched
+✓ R9d not a JSON object (["accept"]) passes untouched
+✓ R9e not a JSON object (null) passes untouched
+✓ R9f not a JSON object ([{"verdict":"accept"}]) passes untouched
+✓ R10a a line that does not serialise back ({"verdict": "accept"}) passes untouched, with a note
+✓ R10b a line that does not serialise back ({"verdict":"accept","codes":[1.0]}) passes untouched, with a note
+✓ R10c a line that does not serialise back ({"verdict":"accept","codes":["\u00e9"]}) passes untouched, with a note
+✓ R10d a line that does not serialise back ( {"verdict":"accept"}) passes untouched, with a note
+✓ R11 the table is exactly the two words, frozen
+✓ D1 a build that cannot be run: exit 2, nothing on stdout
+✓ D2 a build that died on a signal: exit 2, nothing on stdout
+✓ D3 no exit status: exit 2, nothing on stdout
+✓ D4 a stdout that is not UTF-8 passes byte for byte
+✓ D5 empty stdout, status 2: empty out, exit 2
+✓ D6 no stdout at all, status 1: empty out, exit 1
+✓ D7 status 1 with reject: rewritten, exit 1
+✓ D8 a contradiction stays for the harness to see (exit 1, accept -> valid)
+✓ D9 the note of a line that does not serialise back is carried
+✓ C1 accept, exit 0: valid, exit 0, stderr empty
+✓ C2 reject, exit 1: invalid, exit 1
+✓ C3 not judged (exit 2, stderr only): passes as is
+✓ C4 only the last non-empty line is rewritten
+✓ C5 the exit status is the build's own (3)
+✓ C6 stderr passes byte for byte
+✓ C7 a line that does not serialise back passes untouched, noted on stderr
+✓ C8 the build gets the same node binary (no node on PATH), the key policy, stdin and its arguments
+✓ C9 without a key policy the build sees none
+✓ C10 a build file that does not exist: exit 2, nothing on stdout
+✓ C11 no argument: exit 2, nothing on stdout, the usage on stderr
+59/59 VERT
+exit=0

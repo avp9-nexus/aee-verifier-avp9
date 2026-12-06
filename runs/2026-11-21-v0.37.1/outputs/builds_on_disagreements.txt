@@ -1,0 +1,30 @@
+2849417 v3c3a76f63bf8dda8 {"verdict":"accept","codes":[],"result":"pass","tiers":["unattested"]}
+ exit=0
+2849417 v590d80afd6a67f0f {"verdict":"accept","codes":[],"result":"fail","tiers":["unattested"]}
+ exit=0
+2849417 vb370622a59690b75 {"verdict":"accept","codes":[],"result":"fail","tiers":["unattested"]}
+ exit=0
+2849417 v78efec12284a51d6 {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1
+2849417 v7cd4ebe08eb1605a {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1
+fab419b v3c3a76f63bf8dda8 {"verdict":"reject","codes":["OLD_SPELLING_CARRIED"],"result":null,"tiers":[],"primaryCode":"OLD_SPELLING_CARRIED"}
+ exit=1
+fab419b v590d80afd6a67f0f {"verdict":"reject","codes":["ROW_NO_EXPECTATION_NOT_PAIRED"],"result":null,"tiers":[],"primaryCode":"ROW_NO_EXPECTATION_NOT_PAIRED"}
+ exit=1
+fab419b vb370622a59690b75 {"verdict":"reject","codes":["ROW_NO_EXPECTATION_NOT_PAIRED"],"result":null,"tiers":[],"primaryCode":"ROW_NO_EXPECTATION_NOT_PAIRED"}
+ exit=1
+fab419b v78efec12284a51d6 {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1
+fab419b v7cd4ebe08eb1605a {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1
+3304a6f v3c3a76f63bf8dda8 {"verdict":"reject","codes":["OLD_SPELLING_CARRIED"],"result":null,"tiers":[],"primaryCode":"OLD_SPELLING_CARRIED"}
+ exit=1
+3304a6f v590d80afd6a67f0f {"verdict":"reject","codes":["ROW_NO_EXPECTATION_NOT_PAIRED"],"result":null,"tiers":[],"primaryCode":"ROW_NO_EXPECTATION_NOT_PAIRED"}
+ exit=1
+3304a6f vb370622a59690b75 {"verdict":"reject","codes":["ROW_NO_EXPECTATION_NOT_PAIRED"],"result":null,"tiers":[],"primaryCode":"ROW_NO_EXPECTATION_NOT_PAIRED"}
+ exit=1
+3304a6f v78efec12284a51d6 {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1
+3304a6f v7cd4ebe08eb1605a {"verdict":"reject","codes":["RECORD_ENVELOPE_MALFORMED"],"result":null,"tiers":[],"primaryCode":"RECORD_ENVELOPE_MALFORMED"}
+ exit=1

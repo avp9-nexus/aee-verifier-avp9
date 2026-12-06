@@ -1,0 +1,6 @@
+arbre : 15570 blobs attendus · extraits : 15570 fichiers · écarts : 3
+  FICHIER ABSENT LICENSE
+  EMPREINTE DIFFÉRENTE README.md
+  EN TROP EXTRA_FILE_CONTROL.txt
+VERDICT : ÉCART
+exit=1

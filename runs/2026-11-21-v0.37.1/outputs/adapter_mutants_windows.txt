@@ -1,0 +1,39 @@
+T0 témoin (non muté) : exit 0 — 59/59 VERT
+✓ TUÉ M1 accept ne se renomme plus : exit 1, 7 cas en échec — 52/59 ROUGE — 1er : ✗ R1 accept becomes valid, nothing else moves
+✓ TUÉ M2 reject ne se renomme plus : exit 1, 6 cas en échec — 53/59 ROUGE — 1er : ✗ R2 reject becomes invalid, primaryCode kept
+✓ TUÉ M3 les deux mots croisés : exit 1, 12 cas en échec — 47/59 ROUGE — 1er : ✗ R1 accept becomes valid, nothing else moves
+✓ TUÉ M4 la table non gelée : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ R11 the table is exactly the two words, frozen
+✓ TUÉ M5 la PREMIÈRE ligne au lieu de la dernière : exit 1, 3 cas en échec — 56/59 ROUGE — 1er : ✗ L3 the last of two lines, its newline after it — {"before":"","line":"a","after":"\nb\n"}
+✓ TUÉ M6 les lignes vides ne sont plus sautées : exit 1, 3 cas en échec — 56/59 ROUGE — 1er : ✗ L2 only blank lines: none
+✓ TUÉ M7 le CR reste dans la ligne : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ L5 a CRLF stays in the terminator — {"before":"","line":"x\r","after":"\n"}
+✓ TUÉ M8 sans la garde null : exit 1, 0 cas en échec — ✓ R9d not a JSON object (["accept"]) passes untouched — 1er : file:///C:/aee-run-tmp/mutants-adapt-rJZqi5/M8/adapt_verdict.mjs:60
+✓ TUÉ M9 sans le typeof string : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ R5e a verdict that is not a string (["accept"]) passes untouched
+✓ TUÉ M10 hasOwn remplacé par in : exit 1, 4 cas en échec — 55/59 ROUGE — 1er : ✗ R7a a prototype name ("constructor") is not a word of the table
+✓ TUÉ M11 sans le contrôle d'aller-retour : exit 1, 6 cas en échec — 53/59 ROUGE — 1er : ✗ R10a a line that does not serialise back ({"verdict": "accept"}) passes untouched, with a note — {"line":"{\
+✓ TUÉ M12 sans la branche erreur : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D1 a build that cannot be run: exit 2, nothing on stdout — {"out":null,"note":"the build ended without an ex
+✓ TUÉ M13 sans la branche signal : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D2 a build that died on a signal: exit 2, nothing on stdout — {"out":null,"note":"the build ended without an
+✓ TUÉ M14 sans le contrôle du statut : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D3 no exit status: exit 2, nothing on stdout — {"out":{"type":"Buffer","data":[123,34,118,101,114,100,105,99
+✓ TUÉ M15 sans le contrôle UTF-8 : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D4 a stdout that is not UTF-8 passes byte for byte
+✓ TUÉ M16 la sortie d'un build non lancé transmise : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D1 a build that cannot be run: exit 2, nothing on stdout — {"out":{"type":"Buffer","data":[123,34,118,101,11
+✓ TUÉ M17 la sortie d'un build tué transmise : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ D2 a build that died on a signal: exit 2, nothing on stdout — {"out":{"type":"Buffer","data":[123,34,118,101
+✓ TUÉ M18 le statut réécrit à 0 : exit 1, 5 cas en échec — 54/59 ROUGE — 1er : ✗ D7 status 1 with reject: rewritten, exit 1
+✓ TUÉ M19 sans le contrôle d'existence du build : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C10 a build file that does not exist: exit 2, nothing on stdout — {"status":1,"stdout":"","stderr":"node:int
+✓ TUÉ M20 sans le contrôle d'argument : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C11 no argument: exit 2, nothing on stdout, the usage on stderr — {"status":2,"stdout":"","stderr":"adapt_ve
+✓ TUÉ M21 l'environnement vidé : exit 1, 8 cas en échec — 51/59 ROUGE — 1er : ✗ C1 accept, exit 0: valid, exit 0, stderr empty — {"status":0,"stdout":"","stderr":""}
+✓ TUÉ M22 stdin coupé : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C8 the build gets the same node binary (no node on PATH), the key policy, stdin and its arguments — {"status
+✓ TUÉ M23 stderr coupé : exit 1, 2 cas en échec — 57/59 ROUGE — 1er : ✗ C3 not judged (exit 2, stderr only): passes as is — {"status":2,"stdout":"","stderr":""}
+✓ TUÉ M24 les arguments du build perdus : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C8 the build gets the same node binary (no node on PATH), the key policy, stdin and its arguments — {"status
+✓ TUÉ M25 node cherché dans le PATH : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C8 the build gets the same node binary (no node on PATH), the key policy, stdin and its arguments — {"status
+✓ TUÉ M26 la note jamais écrite : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ C7 a line that does not serialise back passes untouched, noted on stderr — {"status":0,"stdout":"{\"verdict\
+✓ TUÉ M27 le code de sortie forcé à 0 : exit 1, 4 cas en échec — 55/59 ROUGE — 1er : ✗ C2 reject, exit 1: invalid, exit 1 — {"status":0,"stdout":"{\"verdict\":\"invalid\",\"codes\":[\"X\"],\"resu
+✓ TUÉ M28 isMain toujours vrai : exit 1, 1 cas en échec — 58/59 ROUGE — 1er : ✗ I1 importing the wrapper leaves the exit status alone — 2
+✓ TUÉ M29 isMain toujours faux : exit 1, 11 cas en échec — 48/59 ROUGE — 1er : ✗ C1 accept, exit 0: valid, exit 0, stderr empty — {"status":0,"stdout":"","stderr":""}
+✓ TUÉ M30 maxBuffer minuscule : exit 1, 8 cas en échec — 51/59 ROUGE — 1er : ✗ C1 accept, exit 0: valid, exit 0, stderr empty — {"status":2,"stdout":"","stderr":"adapt_verdict: the build 
+✓ TUÉ M31 stdout jamais écrit : exit 1, 7 cas en échec — 52/59 ROUGE — 1er : ✗ C1 accept, exit 0: valid, exit 0, stderr empty — {"status":0,"stdout":"","stderr":""}
+✓ TUÉ M32 le terminateur de la ligne perdu : exit 1, 12 cas en échec — 47/59 ROUGE — 1er : ✗ L3 the last of two lines, its newline after it — {"before":"a\n","line":"b","after":""}
+✓ TUÉ M33 ce qui précède la ligne perdu : exit 1, 4 cas en échec — 55/59 ROUGE — 1er : ✗ L3 the last of two lines, its newline after it — {"before":"","line":"b","after":"\n"}
+✓ TUÉ M34 sans repli pour un stdout absent : exit 1, 0 cas en échec — ✓ D5 empty stdout, status 2: empty out, exit 2 — 1er : file:///C:/aee-run-tmp/mutants-adapt-rJZqi5/M34/adapt_verdict.mjs:73
+✓ TUÉ M35 la réécriture renvoie l'ancienne ligne : exit 1, 11 cas en échec — 48/59 ROUGE — 1er : ✗ R1 accept becomes valid, nothing else moves
+✓ témoin vert, 35 mutants sur 35 tués
+##NEXUS sonde VERT src=- sha=- at=2026-11-21T20:38:38.807Z non_mesure=0 geste=lancer code=0
+exit=0

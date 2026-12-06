@@ -1,0 +1,8 @@
+juge_forcage — adapt_verdict.mjs éprouvé par test_adapt_verdict.mjs · empreintes 8e9c3c792636 / 85d5300b7bc4
+  2 site(s) mutable(s) · 2 mesuré(s)
+  ✓ forcee         2
+
+  FORÇAGE MESURÉ : 2/2 règle(s) que le banc tient (100 %)
+  ⚠️ Ce chiffre est une BORNE INFÉRIEURE : seuls les sites que ce juge sait couper sont comptés.
+##NEXUS juge_forcage VERT src=- sha=8e9c3c792636 at=2026-11-21T20:39:09.916Z non_mesure=0 banc_sha=85d5300b7bc4 instrument=adapt_verdict.mjs sites=2 mesures=2 forcees=2 vues_tolerees=0 non_forcees=0 non_mesurables=0 detecteur=2
+exit=0
