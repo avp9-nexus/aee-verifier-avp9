@@ -1,0 +1,12 @@
+fichiers .json : 293 · runs confrontés (×2 modes) : 586
+égaux hors traduction du verdict : 0 (dont sortie traduite : 0) · écarts : 586
+verdicts du build seul, par code de sortie : {}
+écarts par motif : {"verdict \"reject\" → \"reject\"":454,"verdict \"accept\" → \"accept\"":132}
+  ÉCART CONSUMERS.json (sans-cle) : verdict "reject" → "reject"
+  ÉCART CONSUMERS.json (cle) : verdict "reject" → "reject"
+  ÉCART MANIFEST.json (sans-cle) : verdict "reject" → "reject"
+  ÉCART MANIFEST.json (cle) : verdict "reject" → "reject"
+  ÉCART coverage-unforced.json (sans-cle) : verdict "reject" → "reject"
+  … et 581 autre(s), comptés ci-dessus
+VERDICT : ÉCART
+exit=1

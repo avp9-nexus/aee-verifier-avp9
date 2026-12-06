@@ -1,0 +1,12 @@
+fichiers .json : 293 · runs confrontés (×2 modes) : 586
+égaux hors traduction du verdict : 0 (dont sortie traduite : 0) · écarts : 586
+verdicts du build seul, par code de sortie : {}
+écarts par motif : {"un autre membre que verdict a changé":586}
+  ÉCART CONSUMERS.json (sans-cle) : un autre membre que verdict a changé
+  ÉCART CONSUMERS.json (cle) : un autre membre que verdict a changé
+  ÉCART MANIFEST.json (sans-cle) : un autre membre que verdict a changé
+  ÉCART MANIFEST.json (cle) : un autre membre que verdict a changé
+  ÉCART coverage-unforced.json (sans-cle) : un autre membre que verdict a changé
+  … et 581 autre(s), comptés ci-dessus
+VERDICT : ÉCART
+exit=1
