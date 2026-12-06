@@ -1,4 +1,4 @@
-# aee-verify — a verifier for Adversarial Execution Evidence v0.7, built from the specification text
+# aee-verify: a verifier for Adversarial Execution Evidence v0.7, built from the specification text
 
 One file, no dependency beyond the Node.js standard library. It reads one in-toto statement and says whether it is valid under the predicate `https://in-toto.io/attestation/adversarial-execution-evidence/v0.7`, and why not.
 
@@ -132,6 +132,16 @@ Measured on the second repair:
 - the 265 statements the bench passes to the verifier in-process were each judged by both versions: they differ on ten, the ten new refusals, and the other 255 are identical in verdict, codes, result and tiers.
 
 The second repair was written by the same coding agent and model. Before the third commit it was reviewed by three sub-agents of the same model, given the pinned specification, both versions of the code and of the bench, the measurement outputs, the commit message, the report and our working notes. One of them found a fault in the code as first written: an array that breaks its own constraints was held to neither rule, which the text does not allow; checking the correction, it found that an array holding an entry that is not a string still escaped. Both were corrected, and the cases and figures above are those of the corrected code. The other objections added the cases on records that cover nothing on another ground, and corrected the wording of this file and of the report.
+
+## Seen since the second repair
+
+Declared on the invitation thread on 6 December. Nothing in the verifier has changed since `3304a6f`.
+
+On 15 November, a review of public threads by sub-agents of the same model read OWASP/Agentic-Evidence#4, #6, #8 and #9 (with the reviews and commits of #9), modelcontextprotocol/conformance#451, modelcontextprotocol/modelcontextprotocol#2643, #2817 and #2848, probityai/agent-evidence-matrix#1 to #17, aeoess/agent-governance-vocabulary#244 and #264, orcwg/orcwg#386, and probityai/agent-evidence-vectors#5, the thread of the study's other external build. Our notes of that review keep two details on members of the test set, both on the 53 vectors of `vectors-a2a-jcs-v01`: in probityai/agent-evidence-matrix#4, a project's serializer refuses the 11 that hold a float; in probityai/agent-evidence-matrix#14, another project accepts the lone surrogates that RFC 8785 requires refusing, and passes 48 of 53, then 53 of 53 once fixed. The same day, probityai/agent-evidence-vectors#572 was read in full, with its list of files, and `interop/w3c-v01-appendix/matrix/matrix.md` was searched in our sandbox for our names and its reader rows; only the lines returned were read, and none names us.
+
+On 21 November, the test-set repository's last hundred pull requests and last hundred issues (titles, authors, dates) and its releases were listed, the commit messages at its head and at v0.37.1 were read, and so were these files at `517f7748`: `llms.txt`, `README.md`, `AGENTS.md`, `MAINTAINERS.md`, `docs/VERIFIERS.md`, `RUNS.md`, `CONTRIBUTING.md`, `docs/reference/verifier-contract.md`, `docs/reference/citing.md`, `docs/guides/report-run.md` and the independent-run issue form. The same day, `2849417` and `3304a6f` were run, unchanged, against `vectors/` at v0.37.1; on 6 December they were run against v0.40.0, after the verifier contract and `docs/reference/citing.md` were read again with that release's commit message, and the issue form, the list of releases and the latest commit message on main were read after that run. Each report gives every vector's expected verdict. After each run, the expected codes and readings of the five vectors on which the study build disagrees with the corpus were read, and on 6 December the harness's reasons for the indeterminate pair. No vector file, no manifest, nothing of the rail and not `vectors/interpretation-decisions.json` was opened. Both runs are recorded in `runs/` and reported in probityai/agent-evidence-vectors#850.
+
+Also read in that period: GenAI-Security-Project/agent-control-standard#294 and GenAI-Security-Project/agent-control-standard#53 on 15 November; GenAI-Security-Project/agent-control-standard#294, #293, #53, #175 and #33 on 21 November; GenAI-Security-Project/agent-control-standard#294, #293, #38 and #53 and OWASP/Agentic-Evidence#4 on 6 December. None of the comments posted there since 14 November that we read names a member of the test set; this was checked by searching them for the names of the test-set repository and its corpora.
 
 ## Limits
 
